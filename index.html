@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>晨光之海 · 海草原</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="tags"></div>
+
+  <!-- 开场 -->
+  <section id="intro">
+    <div class="intro-inner">
+      <h1>晨光之海</h1>
+      <p class="sub">海草原 · 联机演示</p>
+      <p id="world" class="world-status"></p>
+      <div class="entry">
+        <input id="name" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="为你的小鱼取个名字" />
+        <button id="dive" disabled>正在唤醒海洋…</button>
+      </div>
+      <p id="name-tip" class="tip"></p>
+      <p class="note">建议使用电脑端 Chrome / Edge · 打开声音体验更佳</p>
+    </div>
+  </section>
+
+  <!-- 游戏内界面：极简 -->
+  <div id="hud" class="hidden">
+    <div id="compass"><div class="strip"></div><i class="mark"></i></div>
+    <div id="region"><span class="zone">海草原</span><span class="world">晨光之海</span></div>
+    <div id="online"><span class="me"></span><span class="dot"></span><span class="count">连线中</span></div>
+
+    <div id="hint">
+      <p><b>鼠标</b> 指向哪里，鱼就游向哪里</p>
+      <p><b>按住左键 / W</b> 加速　<b>S</b> 减速</p>
+      <p><b>空格 / E</b> 上浮　<b>Shift / Q</b> 下潜　<b>A / D</b> 转向</p>
+      <p><b>1</b> 转圈　<b>2</b> 点头　<b>3</b> 发光（靠近一起发光会共鸣）</p>
+      <p><b>V</b> 切换视角（仅单人）　<b>M</b> 静音</p>
+      <p class="dim">按 H 隐藏 / 显示提示</p>
+    </div>
+
+    <div id="emotes">
+      <div id="nudge"></div>
+      <div class="bar">
+        <button data-e="spin" title="转圈（1）"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M17.5 3.5v4h-4"/></svg><i>转圈</i></button>
+        <button data-e="nod" title="点头（2）"><svg viewBox="0 0 24 24"><path d="M6 9l6 5 6-5"/><path d="M8 15l4 3 4-3" opacity=".55"/></svg><i>点头</i></button>
+        <button data-e="glow" title="发光（3）"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><i>发光</i></button>
+      </div>
+    </div>
+
+    <div id="panel">
+      <div id="clock" class="row"></div>
+      <label class="row local-only">
+        <span>晨光</span>
+        <input id="dawn" type="range" min="0" max="100" value="8" />
+      </label>
+      <div class="row btns">
+        <button id="sunrise" class="local-only">重看日出</button>
+        <select id="quality">
+          <option value="high">高画质</option>
+          <option value="medium">中画质</option>
+          <option value="low">低画质</option>
+        </select>
+        <button id="sound">声音 开</button>
+      </div>
+      <div id="fps"></div>
+    </div>
+  </div>
+
+  <div id="toast"><div class="t1"></div><div class="t2"></div></div>
+  <div id="error" class="hidden"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
